@@ -40,6 +40,13 @@ const vehicleGuides = [
     href: "/vehicles/rivian",
     luggageHref: "/vehicles/rivian/luggage",
   },
+  {
+    name: "GMC HUMMER EV 3X",
+    description:
+      "Starting, charging, Infinity Roof panels, CrabWalk, four-wheel steering, ride height, Super Cruise, and flexible storage.",
+    href: "/vehicles/hummer-ev",
+    luggageHref: "/vehicles/hummer-ev/luggage",
+  },
 ];
 
 const faqs = [
@@ -131,7 +138,7 @@ export default function GuestGuidePage() {
             text="A few simple steps before traveling will make vehicle access faster and help the trip begin smoothly."
           />
 
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
             <GuideCard
               label="Pickup & Return"
               title="Know What to Expect"
@@ -201,7 +208,7 @@ export default function GuestGuidePage() {
           <GuideCard
             label="Fuel & Charging"
             title="Return Levels"
-            text="The Corvette and BMW require premium fuel rated at 91 octane or higher. Rivian guests should review their charging and return-level instructions before the final day."
+            text="The Corvette and BMW require premium fuel rated at 91 octane or higher. Rivian and HUMMER EV guests should review their charging and return-level instructions before the final day."
             href="/vehicles/rivian"
             action="Review Rivian Charging"
           />

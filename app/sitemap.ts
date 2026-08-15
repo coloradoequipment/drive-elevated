@@ -59,5 +59,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
       changeFrequency: "monthly",
     },
+    {
+      url: `${base}/vehicles/hummer-ev`,
+      priority: 0.9,
+      changeFrequency: "monthly",
+    },
+    {
+      url: `${base}/vehicles/hummer-ev/luggage`,
+      priority: 0.8,
+      changeFrequency: "monthly",
+    },
   ];
 }

@@ -50,6 +50,17 @@ const vehicles = [
       alt: `Rivian R1S image ${index + 1}`,
     })),
   },
+  {
+    name: "GMC HUMMER EV 3X",
+    eyebrow: "Moonshot Green Matte",
+    description:
+      "Electric supertruck presence, open-air adventure, and tri-motor performance.",
+    href: "/vehicles/hummer-ev",
+    images: Array.from({ length: 9 }, (_, index) => ({
+      src: `/images/hummer/gallery/${String(index + 1).padStart(2, "0")}.jpeg`,
+      alt: `Moonshot Green Matte GMC HUMMER EV 3X image ${index + 1}`,
+    })),
+  },
 ];
 
 const experienceSteps = [
@@ -124,6 +135,11 @@ const resources = [
     title: "Rivian Cargo Guide",
     text: "Flexible passenger and cargo layouts for family and adventure travel.",
     href: "/vehicles/rivian/luggage",
+  },
+  {
+    title: "HUMMER EV Cargo Guide",
+    text: "eTrunk, Sky Panel storage, rear cargo cover, configurable cubby, and fold-flat planning.",
+    href: "/vehicles/hummer-ev/luggage",
   },
 ];
 
@@ -240,7 +256,7 @@ export default function Home() {
             </h2>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2">
             {vehicles.map((vehicle) => (
   <VehiclePreviewCard key={vehicle.name} {...vehicle} />
 ))}
