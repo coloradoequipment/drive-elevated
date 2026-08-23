@@ -5,6 +5,7 @@ type JourneyHeroProps = {
   title: string;
   subtitle: string;
   image: string;
+  imageClassName?: string;
 };
 
 export default function JourneyHero({
@@ -12,6 +13,7 @@ export default function JourneyHero({
   title,
   subtitle,
   image,
+  imageClassName = "object-cover",
 }: JourneyHeroProps) {
   return (
     <section className="relative h-[75vh] overflow-hidden">
@@ -19,9 +21,10 @@ export default function JourneyHero({
         src={image}
         alt={title}
         fill
-        priority
+        loading="eager"
+        fetchPriority="high"
         sizes="100vw"
-        className="object-cover"
+        className={imageClassName}
       />
 
       <div className="absolute inset-0 bg-gradient-to-r from-[#020407] via-[#020407]/80 to-transparent" />

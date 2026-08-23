@@ -58,10 +58,13 @@ export default function HummerLuggagePage() {
             ))}
           </section>
 
-          <StorageSection title="Front eTrunk & Sky Panel Storage">
+          <StorageSection
+            title="Front eTrunk & Sky Panel Storage"
+            image="/images/hummer/luggage/sky-panel-storage.jpeg"
+            imageAlt="GMC HUMMER EV eTrunk with Sky Panel Storage Set and removable roof panel stored in place"
+          >
             <p>The front eTrunk is rated at approximately 11.3 cu. ft. This vehicle has the dedicated Sky Panel Storage Set installed, giving each removable roof panel an organized, protected place when the Infinity Roof is open.</p>
             <p>That organization consumes some usable luggage space. When maximum front storage is more important than carrying the panels, the storage set may be removed before the trip. Ask the owner to prepare the preferred configuration—do not force bags around the panels or place loose items against them.</p>
-            <p className="text-[#d6a85f]">A photographed luggage fit example can be added here after the final guest-tested configuration is documented.</p>
           </StorageSection>
 
           <StorageSection title="Rear Cargo Area" image="/images/hummer/luggage/rear-cargo.jpeg">
@@ -90,10 +93,10 @@ export default function HummerLuggagePage() {
   );
 }
 
-function StorageSection({ title, image, children }: { title: string; image?: string; children: React.ReactNode }) {
+function StorageSection({ title, image, imageAlt, children }: { title: string; image?: string; imageAlt?: string; children: React.ReactNode }) {
   return (
     <section className={`mt-8 rounded-2xl border border-white/10 bg-black/30 p-6 ${image ? "grid gap-6 md:grid-cols-2 md:items-center" : ""}`}>
-      {image && <Image src={image} alt={title} width={1200} height={900} className="aspect-video w-full rounded-xl object-cover" />}
+      {image && <Image src={image} alt={imageAlt ?? title} width={1200} height={900} className="aspect-video w-full rounded-xl object-cover object-center" />}
       <div>
         <h2 className="mb-4 text-2xl font-bold">{title}</h2>
         <div className="space-y-4 leading-8 text-white/75">{children}</div>

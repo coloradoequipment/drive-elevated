@@ -8,7 +8,7 @@ const turoHostLink = "https://turo.com/us/en/host/20782143";
 
 const navLinks = [
   { label: "Home", href: "/" },
-  { label: "Journeys", href: "/journeys/napa" },
+  { label: "Journeys", href: "/#journeys" },
   { label: "Guest Guide", href: "/guest-guide" },
   { label: "Contact", href: "/contact" },
 ];

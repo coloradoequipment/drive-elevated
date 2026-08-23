@@ -15,6 +15,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
     },
     {
+      url: `${base}/journeys/tahoe`,
+      priority: 0.95,
+      changeFrequency: "monthly",
+    },
+    {
       url: `${base}/guest-guide`,
       priority: 0.9,
       changeFrequency: "monthly",

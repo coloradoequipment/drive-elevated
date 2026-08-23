@@ -757,7 +757,7 @@ export default function NapaJourneyPage() {
           </p>
 
           <div className="grid gap-6 md:grid-cols-3">
-            <ComingSoon title="Lake Tahoe" />
+            <ComingSoon title="Lake Tahoe" href="/journeys/tahoe" />
             <ComingSoon title="Gold Country" />
             <ComingSoon title="Apple Hill" />
           </div>
@@ -824,7 +824,21 @@ function JourneyImageSection({
   );
 }
 
-function ComingSoon({ title }: { title: string }) {
+function ComingSoon({ title, href }: { title: string; href?: string }) {
+  if (href) {
+    return (
+      <Link
+        href={href}
+        className="group rounded-3xl border border-white/10 bg-white/[0.04] p-6 transition hover:border-[#d6a85f]/60 hover:bg-white/[0.07]"
+      >
+        <h3 className="mb-3 text-2xl font-bold">{title}</h3>
+        <p className="text-[#d6a85f] transition group-hover:text-white">
+          Explore the journey →
+        </p>
+      </Link>
+    );
+  }
+
   return (
     <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6">
       <h3 className="mb-3 text-2xl font-bold">{title}</h3>

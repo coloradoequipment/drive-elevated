@@ -339,46 +339,31 @@ export default function Home() {
 </section>
 
 <section className="px-6 pb-24 md:px-16">
-  <div className="mx-auto max-w-6xl overflow-hidden rounded-3xl border border-[#d6a85f]/25 bg-black/40">
-    <div className="grid md:grid-cols-2">
-      <div className="relative min-h-[360px] md:min-h-[460px]">
-        <Image
-          src="/images/napa-corvette.jpeg"
-          alt="Corvette on a scenic Napa Valley driving journey"
-          fill
-          sizes="(max-width: 768px) 100vw, 50vw"
-          className="object-cover"
-        />
+  <div id="journeys" className="mx-auto max-w-6xl">
+    <p className="mb-4 text-sm uppercase tracking-[0.42em] text-[#d6a85f]">
+      Drive Elevated Signature Journeys
+    </p>
+    <h2 className="mb-8 max-w-4xl text-4xl font-bold md:text-5xl">
+      Northern California begins before you arrive.
+    </h2>
 
-        <div className="absolute inset-0 bg-gradient-to-t from-black/45 to-transparent md:bg-gradient-to-r md:from-transparent md:to-black/25" />
-      </div>
-
-      <div className="flex flex-col justify-center p-8 md:p-12">
-        <p className="mb-4 text-sm uppercase tracking-[0.42em] text-[#d6a85f]">
-          Featured Drive Elevated Journey
-        </p>
-
-        <h2 className="mb-3 text-4xl font-bold md:text-5xl">
-          Signature Journey No. 001
-        </h2>
-
-        <h3 className="mb-6 text-2xl text-[#d6a85f]">
-          The Drive to Napa Valley
-        </h3>
-
-        <p className="mb-8 leading-8 text-white/75">
-          Discover a memorable drive from Sacramento to Napa Valley through
-          local coffee, the Yolo Causeway, Davis, Silverado Trail, scenic roads,
-          and carefully curated wine-country stops.
-        </p>
-
-        <Link
-          href="/journeys/napa"
-          className="inline-flex w-fit rounded-full border border-[#d6a85f]/60 bg-[#d6a85f]/15 px-6 py-3 text-sm font-bold uppercase tracking-[0.18em] text-[#d6a85f] transition hover:bg-[#d6a85f]/25"
-        >
-          Read Journey 001 →
-        </Link>
-      </div>
+    <div className="grid gap-6 lg:grid-cols-2">
+      <JourneyPreview
+        number="001"
+        title="The Drive to Napa Valley"
+        text="Local coffee, the Yolo Causeway, Davis, Silverado Trail, and a slower arrival into wine country."
+        href="/journeys/napa"
+        image="/images/napa-corvette.jpeg"
+        alt="Corvette on a scenic Napa Valley driving journey"
+      />
+      <JourneyPreview
+        number="002"
+        title="The Road to Lake Tahoe"
+        text="Two routes, four seasons, and the changing landscape between Sacramento and the Sierra."
+        href="/journeys/tahoe"
+        image="/images/journeys/tahoe/rivian-lake-tahoe.jpeg"
+        alt="Drive Elevated Rivian R1S beside Lake Tahoe"
+      />
     </div>
   </div>
 </section>
@@ -484,5 +469,36 @@ export default function Home() {
 
       <Footer />
     </main>
+  );
+}
+
+function JourneyPreview({
+  number,
+  title,
+  text,
+  href,
+  image,
+  alt,
+}: {
+  number: string;
+  title: string;
+  text: string;
+  href: string;
+  image: string;
+  alt: string;
+}) {
+  return (
+    <Link href={href} className="group overflow-hidden rounded-3xl border border-[#d6a85f]/25 bg-black/40 transition hover:border-[#d6a85f]/55">
+      <div className="relative h-72 overflow-hidden">
+        <Image src={image} alt={alt} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover transition duration-500 group-hover:scale-105" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
+      </div>
+      <div className="p-7 md:p-8">
+        <p className="mb-3 text-sm uppercase tracking-[0.35em] text-[#d6a85f]">Signature Journey No. {number}</p>
+        <h3 className="mb-4 text-3xl font-bold">{title}</h3>
+        <p className="mb-6 leading-8 text-white/70">{text}</p>
+        <span className="font-semibold text-[#d6a85f]">Read Journey {number} →</span>
+      </div>
+    </Link>
   );
 }
