@@ -41,6 +41,7 @@ export default function Footer() {
             <Link href="/vehicles/corvette">Corvette Convertible</Link>
             <Link href="/vehicles/bmw-m4">BMW M4 Convertible</Link>
             <Link href="/vehicles/rivian">Rivian R1S</Link>
+            <Link href="/vehicles/hummer-ev">GMC HUMMER EV</Link>
           </div>
         </div>
 
