@@ -102,6 +102,13 @@ export const metadata: Metadata = {
     },
   },
 
+  verification: {
+    other: {
+      "business-profile-verification":
+        "lkeylQLa96h1xKrn6emBOSQ5GpRxwAiQU0p501XCjpU",
+    },
+  },
+
   category: "travel",
 };
 
